@@ -104,6 +104,17 @@
               />
               <span class="btn-label">Game<br />3</span>
             </button>
+            <button
+              id="game4Button"
+              type="button"
+              class="game-select-btn game4-btn"
+            >
+              <img
+                src="https://raw.githubusercontent.com/TheAtlanExpedition/rpg/72e4e4b492e32bd0e4a35f84ccc1c91b69e86a7d/assets/webpage/game-cartridge.svg"
+                alt="Game 4"
+              />
+              <span class="btn-label">Game<br />4</span>
+            </button> 
           </div>
 
           <!-- ONE shared game window -->
@@ -216,6 +227,29 @@
                   Restart Game 3
                 </button>
               </div>
+              
+              <!-- Game 4 -->
+              <div
+                id="game4Container"
+                class="screen-content game-container"
+                hidden
+              >
+                <canvas
+                  id="gameCanvas4"
+                  width="800"
+                  height="640"
+                ></canvas>
+
+                <div id="game4Info" class="game-info"></div>
+
+                <button
+                  id="game4restartButton"
+                  type="button"
+                  style="display: none"
+                >
+                  Restart Game 4
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -230,5 +264,6 @@
     <script type="module" src="game_1.js"></script>
     <script type="module" src="game_2.js"></script>
     <script type="module" src="game_3.js"></script>
+    <script type="module" src="game_4.js"></script>
   </body>
 </html>
