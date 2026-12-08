@@ -4,10 +4,12 @@ const poweredOffScreen = document.getElementById("poweredOffScreen");
 const game1Button = document.getElementById("game1Button");
 const game2Button = document.getElementById("game2Button");
 const game3Button = document.getElementById("game3Button");
+const game4Button = document.getElementById("game4Button");
 const gamePowerButton = document.getElementById("gamePowerButton");
 const game1Container = document.getElementById("game1Container");
 const game2Container = document.getElementById("game2Container");
 const game3Container = document.getElementById("game3Container");
+const game4Container = document.getElementById("game4Container");
 
 let selectedGame = null;
 let gamePoweredOn = true;
@@ -42,6 +44,10 @@ function updateGameWindow() {
     "selected-game",
     gamePoweredOn && selectedGame === 3
   );
+  game4Button.classList.toggle(
+    "selected-game",
+    gamePoweredOn && selectedGame === 3
+  );
 
   gamePowerButton.setAttribute("aria-pressed", String(gamePoweredOn));
 }
@@ -64,6 +70,9 @@ function stopSelectedGame() {
   if (selectedGame === 3 && window.stopGame3) {
     window.stopGame3();
   }
+  if (selectedGame === 4 && window.stopGame4) {
+    window.stopGame4();
+  }
 }
 
 function startSelectedGame() {
@@ -75,6 +84,9 @@ function startSelectedGame() {
   }
   if (selectedGame === 3 && window.startGame3) {
     window.startGame3();
+  }
+  if (selectedGame === 4 && window.startGame4) {
+    window.startGame4();
   }
 }
 
@@ -109,6 +121,9 @@ game2Button.addEventListener("click", () => {
 });
 game3Button.addEventListener("click", () => {
   if (!selectedGame) selectGame(3);
+});
+game4Button.addEventListener("click", () => {
+  if (!selectedGame) selectGame(4);
 });
 gamePowerButton.addEventListener("click", togglePower);
 
